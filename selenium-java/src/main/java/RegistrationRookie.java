@@ -28,6 +28,14 @@ public class RegistrationRookie {
 
         // ---- Your code ----
         driver.get(baseUrl + "/elements/forms.html");
+        driver.findElement(By.id("form-name")).sendsKey("Asha Verma");
+        driver.findElement(By.id("form-email")).sendsKey("asha.verma@example.com");
+        driver.findElement(By.id("form-password")).sendsKey("Test123@");
+        driver.findElement(By.id("form-confirm-password")).sendsKey("Test123@");
+        driver.findElement(By.id("form-dob")).sendsKey("11111991");
+        driver.findElement(By.id("form-autosuggest")).sendsKey("India");
+        driver.findElement(By.id("form-submit-btn")).click();
+
 
         // TODO: fill the form, submit it, then pick India from the autosuggest.
 
