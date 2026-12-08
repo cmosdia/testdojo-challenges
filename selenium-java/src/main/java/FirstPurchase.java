@@ -31,9 +31,31 @@ public class FirstPurchase {
         String baseUrl = env("TESTDOJO_URL", "https://testdojo.dev");
 
         // ---- Your code ----
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.get(baseUrl + "/flows/shop.html");
 
         driver.findElement(By.xpath("//*[@id='product-grid']/article[2]/div[2]/div[2]/button[1]")).click();
+        driver.findElement(By.id("checkout-btn")).click();
+        driver.findElement(By.id("to-shipping")).click();
+        driver.findElement(By.id("ship-name")).sendKeys("Priya Shah");
+        driver.findElement(By.id("ship-email")).sendKeys("priya@example.com");
+        driver.findElement(By.id("ship-adrress")).sendKeys("221 MG Road");
+        driver.findElement(By.id("ship-city")).sendKeys("Bengaluru");
+        // Autosuggest
+        driver.findElement(By.id("ship-country"))
+      .click();
+
+// Select India
+        wait.until(
+        ExpectedConditions.elementToBeClickable(
+            By.xpath("//*[@id='ship-country']/option[1]")
+             )
+            ).click();
+         driver.findElement(By.id("to-payment")).click();
+        driver.findElement(By.id("card-name")).sendKeys("Priya Shah");
+        driver.findElement(By.id("card-number")).sendKeys("4242 4242 4242 4242");
+            
+
 
         // TODO: buy one Wireless Mouse, then print the order number,
         // for example: System.out.println("Order number: " + orderNumber);
