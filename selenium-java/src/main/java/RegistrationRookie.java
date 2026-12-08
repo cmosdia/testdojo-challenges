@@ -29,49 +29,48 @@ public class RegistrationRookie {
         // ---- Your code ----
       driver.get(baseUrl + "/elements/forms.html");
 
+driver.get(baseUrl + "/elements/forms.html");
+
 WebDriverWait wait = new WebDriverWait(
     driver, Duration.ofSeconds(10)
 );
 
-// Full name
+// Fill registration form
 driver.findElement(By.id("form-name"))
       .sendKeys("Asha Verma");
 
-// Email
 driver.findElement(By.id("form-email"))
       .sendKeys("asha.verma@example.com");
 
-// Phone
-driver.findElement(By.id("form-phone"))
-      .sendKeys("9876543210");
-
-// Date of birth
-driver.findElement(By.id("form-dob"))
-      .sendKeys("04211998");
-
-// Password
 driver.findElement(By.id("form-password"))
       .sendKeys("Test123@");
 
-// Confirm password
 driver.findElement(By.id("form-confirm-password"))
       .sendKeys("Test123@");
 
-// Submit form
+driver.findElement(By.id("form-phone"))
+      .sendKeys("9876543210");
+
+// Date of birth: 21 April 1998
+driver.findElement(By.id("form-dob"))
+      .sendKeys("04211998");
+
+// Submit
 driver.findElement(By.id("form-submit-btn")).click();
 
 // Wait for success message
 wait.until(
-    ExpectedConditions.visibilityOfElementLocated(
-        By.id("form-success")
+    ExpectedConditions.textToBePresentInElementLocated(
+        By.id("form-summary"),
+        "Account created successfully!"
     )
 );
 
-// Enter country keyword
+// Autosuggest
 driver.findElement(By.id("form-autosuggest"))
       .sendKeys("Ind");
 
-// Wait for suggestion and select India
+// Select India
 wait.until(
     ExpectedConditions.elementToBeClickable(
         By.xpath("//*[normalize-space(text())='India']")
