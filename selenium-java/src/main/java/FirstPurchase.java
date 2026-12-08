@@ -66,7 +66,7 @@ public class FirstPurchase {
         "Thank you, Priya! Your order is confirmed."
     )
 );      
-        wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("order-id"),"TD-20261208-VB98"))
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("order-id"),"TD-20261208-VB98"));
 
         // TODO: buy one Wireless Mouse, then print the order number,
         // for example: System.out.println("Order number: " + orderNumber);
