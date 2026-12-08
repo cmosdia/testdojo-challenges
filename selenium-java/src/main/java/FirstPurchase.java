@@ -5,6 +5,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.Select;
 
 /**
  * First Purchase (Easy) · Flows › E-commerce
@@ -31,43 +32,91 @@ public class FirstPurchase {
         String baseUrl = env("TESTDOJO_URL", "https://testdojo.dev");
 
         // ---- Your code ----
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        driver.get(baseUrl + "/flows/shop.html");
+WebDriverWait wait = new WebDriverWait(
+    driver, Duration.ofSeconds(10)
+);
 
-        driver.findElement(By.xpath("//*[@id='product-grid']/article[2]/div[2]/div[2]/button[1]")).click();
-        driver.findElement(By.id("checkout-btn")).click();
-        driver.findElement(By.id("to-shipping")).click();
-        driver.findElement(By.id("ship-name")).sendKeys("Priya Shah");
-        driver.findElement(By.id("ship-email")).sendKeys("priya@example.com");
-        driver.findElement(By.id("ship-adrress")).sendKeys("221 MG Road");
-        driver.findElement(By.id("ship-city")).sendKeys("Bengaluru");
-        // Autosuggest
-        driver.findElement(By.id("ship-country"))
-      .click();
+// 1. Open shop
+driver.get(baseUrl + "/flows/shop.html");
 
-// Select India
-        wait.until(
-        ExpectedConditions.elementToBeClickable(
-            By.xpath("//*[@id='ship-country']/option[1]")
-             )
-            ).click();
-        driver.findElement(By.id("to-payment")).click();
-        driver.findElement(By.id("card-name")).sendKeys("Priya Shah");
-        driver.findElement(By.id("card-number")).sendKeys("4242 4242 4242 4242");
-        driver.findElement(By.id("card-expiry")).sendKeys("12/30");
-        driver.findElement(By.id("card-cvv")).sendKeys("123");
-        driver.findElement(By.id("place-order")).click();
-        
-            
-        // Wait for success message
-        wait.until(
+// 2. Add Wireless Mouse to cart
+driver.findElement(
+    By.xpath("//*[@id='product-grid']/article[2]/div[2]/div[2]/button[1]")
+).click();
+
+// 3. Go to checkout
+driver.findElement(By.id("checkout-btn")).click();
+
+wait.until(
+    ExpectedConditions.elementToBeClickable(By.id("to-shipping"))
+).click();
+
+// 4. Fill shipping information
+driver.findElement(By.id("ship-name"))
+      .sendKeys("Priya Shah");
+
+driver.findElement(By.id("ship-email"))
+      .sendKeys("priya@example.com");
+
+driver.findElement(By.id("ship-address"))
+      .sendKeys("221 MG Road");
+
+driver.findElement(By.id("ship-city"))
+      .sendKeys("Bengaluru");
+
+// 5. Select country
+Select country = new Select(
+    driver.findElement(By.id("ship-country"))
+);
+
+country.selectByVisibleText("India");
+
+// 6. Fill PIN code and phone
+driver.findElement(By.id("ship-pin"))
+      .sendKeys("560001");
+
+driver.findElement(By.id("ship-phone"))
+      .sendKeys("9876543210");
+
+// Keep default Standard shipping
+// Do not apply promo code
+
+// 7. Go to payment
+driver.findElement(By.id("to-payment")).click();
+
+// 8. Fill payment information
+driver.findElement(By.id("card-name"))
+      .sendKeys("Priya Shah");
+
+driver.findElement(By.id("card-number"))
+      .sendKeys("4242 4242 4242 4242");
+
+driver.findElement(By.id("card-expiry"))
+      .sendKeys("12/30");
+
+driver.findElement(By.id("card-cvv"))
+      .sendKeys("123");
+
+// 9. Place order
+driver.findElement(By.id("place-order")).click();
+
+// 10. Wait for confirmation
+wait.until(
     ExpectedConditions.textToBePresentInElementLocated(
         By.id("confirm-title"),
         "Thank you, Priya! Your order is confirmed."
     )
-);      
-        wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("order-id"),"TD-20261208-VB98"));
+);
 
+// 11. Get dynamic order number
+String orderNumber = wait.until(
+    ExpectedConditions.visibilityOfElementLocated(
+        By.id("order-id")
+    )
+).getText();
+
+// 12. Print order number
+System.out.println("Order number: " + orderNumber);
         // TODO: buy one Wireless Mouse, then print the order number,
         // for example: System.out.println("Order number: " + orderNumber);
 
