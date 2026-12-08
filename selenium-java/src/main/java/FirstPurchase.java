@@ -51,7 +51,7 @@ public class FirstPurchase {
             By.xpath("//*[@id='ship-country']/option[1]")
              )
             ).click();
-         driver.findElement(By.id("to-payment")).click();
+        driver.findElement(By.id("to-payment")).click();
         driver.findElement(By.id("card-name")).sendKeys("Priya Shah");
         driver.findElement(By.id("card-number")).sendKeys("4242 4242 4242 4242");
             
