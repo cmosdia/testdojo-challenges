@@ -54,8 +54,18 @@ public class FirstPurchase {
         driver.findElement(By.id("to-payment")).click();
         driver.findElement(By.id("card-name")).sendKeys("Priya Shah");
         driver.findElement(By.id("card-number")).sendKeys("4242 4242 4242 4242");
+        driver.findElement(By.id("card-expiry")).sendKeys("12/30");
+        driver.findElement(By.id("card-cvv")).sendKeys("123");
+        driver.findElement(By.id("place-order")).click();
+        
             
-
+        // Wait for success message
+        wait.until(
+    ExpectedConditions.textToBePresentInElementLocated(
+        By.id("confirm-title"),
+        "Thank you, Priya! Your order is confirmed."
+    )
+);
 
         // TODO: buy one Wireless Mouse, then print the order number,
         // for example: System.out.println("Order number: " + orderNumber);
