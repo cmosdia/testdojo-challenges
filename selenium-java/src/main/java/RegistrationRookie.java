@@ -28,12 +28,12 @@ public class RegistrationRookie {
 
         // ---- Your code ----
         driver.get(baseUrl + "/elements/forms.html");
-        driver.findElement(By.id("form-name")).sendsKey("Asha Verma");
-        driver.findElement(By.id("form-email")).sendsKey("asha.verma@example.com");
-        driver.findElement(By.id("form-password")).sendsKey("Test123@");
-        driver.findElement(By.id("form-confirm-password")).sendsKey("Test123@");
-        driver.findElement(By.id("form-dob")).sendsKey("11111991");
-        driver.findElement(By.id("form-autosuggest")).sendsKey("India");
+        driver.findElement(By.id("form-name")).sendKeys("Asha Verma");
+        driver.findElement(By.id("form-email")).sendKeys("asha.verma@example.com");
+        driver.findElement(By.id("form-password")).sendKeys("Test123@");
+        driver.findElement(By.id("form-confirm-password")).sesendKeysndsKey("Test123@");
+        driver.findElement(By.id("form-dob")).sendKeys("11111991");
+        driver.findElement(By.id("form-autosuggest")).sendKeys("India");
         driver.findElement(By.id("form-submit-btn")).click();
 
 
