@@ -33,6 +33,8 @@ public class FirstPurchase {
         // ---- Your code ----
         driver.get(baseUrl + "/flows/shop.html");
 
+        driver.findElement(By.xpath("//*[@id='product-grid']/article[2]/div[2]/div[2]/button[1]")).click();
+
         // TODO: buy one Wireless Mouse, then print the order number,
         // for example: System.out.println("Order number: " + orderNumber);
 
